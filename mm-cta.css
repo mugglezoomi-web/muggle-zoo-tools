@@ -1,0 +1,48 @@
+/* mismkt 免費工具統一 CTA（CTA-01，2026-12-15 Mi 定）
+   4 個按鈕、固定文字、固定順序：預約 20 分鐘免費諮詢 → 加 LINE → 更多免費工具 → 請我們喝咖啡
+   這個檔案在每個工具 repo 都一模一樣；正本在 mis23ms/mismkt-tools-buyuscoffee/mm-cta.css。要改就每個 repo 一起改。
+   色票：主色 #004AAD、hover #003380、底色 #F8F7F2、淺底 #EDEDED、文字 #282828、次要字 #666；間距 20／16／12px、圓角 8px、左邊框 4px。 */
+.mm-cta {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #F8F7F2;
+  border-left: 4px solid #004AAD;
+  border-radius: 8px;
+  color: #282828;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.mm-cta *, .mm-cta *::before, .mm-cta *::after { box-sizing: border-box; }
+.mm-cta .mm-cta__title { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #282828; }
+.mm-cta .mm-cta__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.mm-cta a.mm-cta__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #004AAD;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #004AAD;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: none;
+}
+.mm-cta a.mm-cta__btn:hover, .mm-cta a.mm-cta__btn:focus-visible { background: #EDEDED; color: #003380; border-color: #003380; }
+.mm-cta a.mm-cta__btn--main { background: #004AAD; color: #FFFFFF; }
+.mm-cta a.mm-cta__btn--main:hover, .mm-cta a.mm-cta__btn--main:focus-visible { background: #003380; color: #FFFFFF; border-color: #003380; }
+.mm-cta a.mm-cta__btn:focus-visible { outline: 2px solid #F5C842; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .mm-cta { margin: 16px 12px; padding: 16px; }
+  .mm-cta .mm-cta__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
