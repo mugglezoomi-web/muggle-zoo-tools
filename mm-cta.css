@@ -46,3 +46,41 @@
   .mm-cta { margin: 16px 12px; padding: 16px; }
   .mm-cta .mm-cta__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== 收合版（CTA-02，Mi 2026-12-18 定，照 weiqi.mismkt.com 的做法） =====
+   用法：把 <section class="mm-cta"> 包進 <details class="mm-cta-fold">（見 mm-cta.html／mm-cta-en.html）。
+   沒有包 mm-cta-fold 的頁面（例如 buyuscoffee 本身）完全不受影響。
+   深色網站：再載入 mm-cta-dark.css，外層加 mm-cta-fold--dark、section 加 mm-cta--dark。 */
+/* width: 100%：放在 grid／flex 裡（例：bread）也不會縮成內容寬；最寬還是 520px */
+.mm-cta-fold { box-sizing: border-box; width: 100%; max-width: 520px; margin: 4px auto 24px; padding: 0 14px; font-size: 14px; }
+/* 標題一律一行：窄螢幕跟著螢幕寬度縮小字，不換行（Mi 2026-12-18） */
+.mm-cta-fold > summary {
+  cursor: pointer; list-style: none; text-align: center; color: #666;
+  font-size: clamp(11px, 3.4vw, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 10px 8px; border: 1px dashed #c9bfa6; border-radius: 10px; background: #fbf7ec;
+}
+.mm-cta-fold > summary::-webkit-details-marker { display: none; }
+.mm-cta-fold > summary::after { content: ' ▾'; }
+.mm-cta-fold[open] > summary::after { content: ' ▴'; }
+.mm-cta-fold > summary:focus-visible { outline: 2px solid #F5C842; outline-offset: 2px; }
+.mm-cta-fold .mm-cta { margin: 8px 0 0; padding: 12px; border-left-width: 3px; }
+.mm-cta-fold .mm-cta .mm-cta__title { display: none; }
+.mm-cta-fold .mm-cta .mm-cta__row { gap: 8px; }
+.mm-cta-fold .mm-cta a.mm-cta__btn { min-height: 38px; padding: 6px 8px; font-size: 13px; }
+/* 主按鈕固定分兩行（html 裡放 <br>，文字不變；Mi 2026-12-18） */
+.mm-cta-fold .mm-cta a.mm-cta__btn--main { word-break: keep-all; }
+/* 英文版（mm-cta-en.html 的 details 有 lang="en"）：寬螢幕時主按鈕兩行都不再斷（「Book a free 20-min」／「consultation」），中文版不受影響 */
+@media (min-width: 641px) {
+  .mm-cta-fold:lang(en) .mm-cta .mm-cta__row { grid-template-columns: max-content repeat(3, minmax(0, 1fr)); }
+  .mm-cta-fold:lang(en) .mm-cta a.mm-cta__btn--main { white-space: nowrap; }
+}
+/* 不拆開的字（例：英文「20-min」），最窄的手機也不會斷成「20-」／「min」 */
+.mm-cta .mm-cta__nw { white-space: nowrap; }
+/* 英文版窄手機（≤360px，例：320px）：主按鈕縮字級、左右留白，維持兩行「Book a free 20-min」／「consultation」（大象驗收 c685db9 必修） */
+@media (max-width: 360px) {
+  /* 頁面本身有左右留白時（例：allergy、bread 的收合區只有 288px），英文主按鈕要多一點寬度才放得下「Book a free 20‑min」：縮外圍留白、間距，字 11.5px（CTA-02，大象驗收必修） */
+  .mm-cta-fold:lang(en) { padding-left: 4px; padding-right: 4px; }
+  .mm-cta-fold:lang(en) .mm-cta { padding: 10px; }
+  .mm-cta-fold:lang(en) .mm-cta .mm-cta__row { gap: 6px; }
+  .mm-cta-fold:lang(en) .mm-cta a.mm-cta__btn--main { font-size: 11.5px; padding-left: 4px; padding-right: 4px; }
+}

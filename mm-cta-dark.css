@@ -1,0 +1,42 @@
+/* mismkt 統一 CTA（CTA-01）深色版：給深色背景的網站用（muggle.zoo、tw100.mismkt.com，Mi 2026-12-15）。
+   用法：先載入 mm-cta.css，再載入這個檔；區塊 <section class="mm-cta mm-cta--dark">。按鈕文字、順序、連結不變。
+   正本在 mis23ms/mismkt-tools-buyuscoffee/mm-cta-dark.css；用到的 repo 放一份一模一樣的。
+   色票：強調黃 #F5C842、淺字 #F8F7F2、米色 #ECE1CE、深字 #282828；間距、圓角、左邊框 4px 跟淺色版一樣。 */
+.mm-cta.mm-cta--dark {
+  background: rgba(248, 247, 242, 0.04);
+  border: 1px solid rgba(236, 225, 206, 0.18);
+  border-left: 4px solid #F5C842;
+  color: #F8F7F2;
+}
+.mm-cta.mm-cta--dark .mm-cta__title { color: #ECE1CE; }
+.mm-cta.mm-cta--dark a.mm-cta__btn {
+  background: transparent;
+  border-color: rgba(236, 225, 206, 0.45);
+  color: #F8F7F2;
+}
+.mm-cta.mm-cta--dark a.mm-cta__btn:hover,
+.mm-cta.mm-cta--dark a.mm-cta__btn:focus-visible {
+  background: rgba(245, 200, 66, 0.10);
+  border-color: #F5C842;
+  color: #F5C842;
+}
+.mm-cta.mm-cta--dark a.mm-cta__btn--main {
+  background: #F5C842;
+  border-color: #F5C842;
+  color: #282828;
+}
+.mm-cta.mm-cta--dark a.mm-cta__btn--main:hover,
+.mm-cta.mm-cta--dark a.mm-cta__btn--main:focus-visible {
+  background: #F8F7F2;
+  border-color: #F8F7F2;
+  color: #282828;
+}
+.mm-cta.mm-cta--dark a.mm-cta__btn:focus-visible { outline: 2px solid #F8F7F2; outline-offset: 2px; }
+
+/* 收合版深色（CTA-02）：外層 <details class="mm-cta-fold mm-cta-fold--dark">，裡面 section 照舊 mm-cta mm-cta--dark。 */
+.mm-cta-fold.mm-cta-fold--dark > summary {
+  color: #ECE1CE;
+  border-color: rgba(236, 225, 206, 0.35);
+  background: rgba(248, 247, 242, 0.04);
+}
+.mm-cta-fold.mm-cta-fold--dark > summary:focus-visible { outline-color: #F8F7F2; }
