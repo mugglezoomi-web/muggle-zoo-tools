@@ -78,5 +78,9 @@
 .mm-cta .mm-cta__nw { white-space: nowrap; }
 /* 英文版窄手機（≤360px，例：320px）：主按鈕縮字級、左右留白，維持兩行「Book a free 20-min」／「consultation」（大象驗收 c685db9 必修） */
 @media (max-width: 360px) {
-  .mm-cta-fold:lang(en) .mm-cta a.mm-cta__btn--main { font-size: 12px; padding-left: 6px; padding-right: 6px; }
+  /* 頁面本身有左右留白時（例：allergy、bread 的收合區只有 288px），英文主按鈕要多一點寬度才放得下「Book a free 20‑min」：縮外圍留白、間距，字 11.5px（CTA-02，大象驗收必修） */
+  .mm-cta-fold:lang(en) { padding-left: 4px; padding-right: 4px; }
+  .mm-cta-fold:lang(en) .mm-cta { padding: 10px; }
+  .mm-cta-fold:lang(en) .mm-cta .mm-cta__row { gap: 6px; }
+  .mm-cta-fold:lang(en) .mm-cta a.mm-cta__btn--main { font-size: 11.5px; padding-left: 4px; padding-right: 4px; }
 }
